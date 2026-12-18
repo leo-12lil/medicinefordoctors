@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ركن علياء</title>
+<meta name="description" content="صفحة هادئة لعلياء: أبيات وشاي وموسيقى.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500&display=swap">
+<style>
+body { margin: 0; }
+/* Layout: one quiet column, a steaming cup first, then poem, a breathing minute, and two songs. */
+:root {
+  --bg: #f1f3ee;
+  --surface: #e6ebe3;
+  --fg: #23302c;
+  --muted: #5b6b64;
+  --accent: #b8741f;
+  --accent-soft: #e8c98f;
+  --line: #cdd6cb;
+  --font-display: "Aref Ruqaa", "Amiri", serif;
+  --font-poem: "Amiri", "Times New Roman", serif;
+  --font-body: "Tajawal", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14201f; --surface: #1c2c2a; --fg: #e8ece6; --muted: #9db0a8;
+    --accent: #e3a04a; --accent-soft: #6b4a1c; --line: #2c403d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14201f; --surface: #1c2c2a; --fg: #e8ece6; --muted: #9db0a8;
+  --accent: #e3a04a; --accent-soft: #6b4a1c; --line: #2c403d;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 1.05rem; line-height: 1.8; }
+main {
+  max-width: 34rem; margin-inline: auto;
+  padding-block: 2.5rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 3rem;
+}
+section { min-width: 0; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; margin: 0; }
+h1 { font-size: 2.6rem; line-height: 1.3; }
+h2 { font-size: 1.6rem; color: var(--accent); margin-bottom: 0.75rem; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+
+.hero { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+.cup { width: 11rem; max-width: 70%; height: auto; }
+.cup .steam path { stroke: var(--muted); fill: none; stroke-width: 3; stroke-linecap: round; opacity: 0; animation: rise 5s ease-in-out infinite; }
+.cup .steam path:nth-child(2) { animation-delay: 1.4s; }
+.cup .steam path:nth-child(3) { animation-delay: 2.8s; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(8px); } 35% { opacity: .7; } 100% { opacity: 0; transform: translateY(-14px); } }
+
+.poem { background: var(--surface); border-radius: 14px; padding: 1.75rem 1.25rem; }
+.verse { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; font-family: var(--font-poem); font-size: 1.3rem; line-height: 2; }
+.verse + .verse { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.verse span { min-width: 0; }
+@media (max-width: 30rem) { .verse { grid-template-columns: 1fr; gap: 0; } .verse span:nth-child(2) { padding-inline-start: 1.5rem; } }
+
+.breath { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center; }
+.ring { width: 9rem; height: 9rem; border-radius: 50%; border: 2px solid var(--accent); background: var(--accent-soft); opacity: .55; display: grid; place-items: center; transition: transform 4s ease-in-out; }
+.ring.in { transform: scale(1.25); }
+.ring span { font-family: var(--font-display); font-size: 1.3rem; color: var(--fg); }
+button {
+  font: inherit; color: var(--fg); background: transparent;
+  border: 1.5px solid var(--accent); border-radius: 999px; padding: 0.55rem 1.5rem; cursor: pointer;
+}
+button:hover { background: var(--accent-soft); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.songs { margin: 0; padding-inline-start: 1.8rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.songs li { min-width: 0; }
+.songs li::marker { color: var(--accent); font-weight: 700; }
+.songs a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 5px; }
+.songs a:hover { color: var(--accent); }
+footer { text-align: center; color: var(--muted); font-family: var(--font-poem); font-size: 1.15rem; }
+
+.poem .verse { animation: slide .9s ease-out both; animation-delay: calc(var(--i) * .18s); cursor: pointer; border-radius: 8px; transition: background .4s; }
+.verse.glow { background: var(--accent-soft); }
+@keyframes slide { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.cup { animation: bob 6s ease-in-out infinite; cursor: pointer; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
+.drift { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.drift i { position: absolute; bottom: -20px; width: 10px; height: 10px; border-radius: 50% 0 50% 0; background: var(--accent); opacity: 0; animation: float linear infinite; }
+@keyframes float { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .35; } 100% { transform: translateY(-110vh) rotate(300deg); opacity: 0; } }
+main { position: relative; z-index: 1; }
+.fortune { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+.wish { font-family: var(--font-poem); font-size: 1.5rem; line-height: 1.9; min-height: 3.8em; display: grid; place-items: center; color: var(--accent); }
+.wish.pop { animation: pop .7s ease-out; }
+@keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+
+.music { position: fixed; z-index: 5; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: calc(16px + env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: .6rem; background: var(--surface); border: 1.5px solid var(--accent); padding: .5rem 1.1rem .5rem .9rem; font-size: .95rem; line-height: 1.4; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.music .bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
+.music .bars i { display: block; width: 3px; height: 4px; border-radius: 2px; background: var(--accent); }
+.music.playing .bars i { animation: eq 1.4s ease-in-out infinite; }
+.music.playing .bars i:nth-child(2) { animation-delay: .3s; }
+.music.playing .bars i:nth-child(3) { animation-delay: .6s; }
+@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+main { padding-bottom: 6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .music.playing .bars i { animation: none; height: 10px; }
+  .poem .verse, .cup, .drift i, .wish.pop { animation: none; }
+  .drift { display: none; }
+  .cup .steam path { animation: none; opacity: .5; }
+  .ring { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="drift" aria-hidden="true"><i style="left:8%;animation-duration:16s;animation-delay:0s"></i><i style="left:22%;animation-duration:20s;animation-delay:4s"></i><i style="left:38%;animation-duration:14s;animation-delay:8s"></i><i style="left:55%;animation-duration:18s;animation-delay:2s"></i><i style="left:70%;animation-duration:22s;animation-delay:6s"></i><i style="left:85%;animation-duration:15s;animation-delay:10s"></i><i style="left:94%;animation-duration:19s;animation-delay:1s"></i></div>
+
+<main dir="rtl" lang="ar">
+  <section class="hero">
+    <svg class="cup" viewBox="0 0 160 140" role="img" aria-label="كوب شاي يتصاعد منه البخار">
+      <g class="steam">
+        <path d="M58 40 C50 30 66 24 58 12"/>
+        <path d="M80 40 C72 28 90 22 80 8"/>
+        <path d="M102 40 C94 30 110 24 102 12"/>
+      </g>
+      <path d="M32 54 H128 V82 C128 104 112 118 80 118 C48 118 32 104 32 82 Z" fill="var(--accent)"/>
+      <path d="M128 62 H138 C150 62 150 90 134 90 H126" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M24 124 H136" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="80" cy="54" rx="48" ry="5" fill="var(--accent-soft)"/>
+    </svg>
+    <h1>أهلاً علياء</h1>
+    <p class="muted">هذه الصفحة هدية صغيرة لتغيير الجو.<br>اجلسي، وخذي لنفسك كوب شاي.</p>
+  </section>
+
+  <section>
+    <h2>أبيات لكِ</h2>
+    <div class="poem">
+      <div class="verse" style="--i:0">
+        <span>خُذي من الوقتِ لحظةً يُهديها المساءُ</span>
+        <span>وفي كأسِ الشايِ للروحِ دفءٌ وهناءُ</span>
+      </div>
+      <div class="verse" style="--i:1">
+        <span>ودَعي الهمومَ تمرُّ كالغيمِ في السماءِ</span>
+        <span>فما بعدَ التعبِ إلا سكونٌ ورخاءُ</span>
+      </div>
+      <div class="verse" style="--i:2">
+        <span>وإذا انسابَ اللحنُ هادئاً على الأوتارِ</span>
+        <span>فلكِ في سكونِهِ يا علياءُ صفاءُ</span>
+      </div>
+      <div class="verse" style="--i:3">
+        <span>وللشايِ حكايةٌ تبدأُ برائحةِ الهيلِ</span>
+        <span>فيملأُ المكانَ عطرٌ ونقاءُ</span>
+      </div>
+      <div class="verse" style="--i:4">
+        <span>ما أجملَ الصمتَ إذا جلسَ الفكرُ قُربَ الفنجانِ</span>
+        <span>وصارَ للوقتِ طعمٌ وانجلاءُ</span>
+      </div>
+      <div class="verse" style="--i:5">
+        <span>وفي العيادةِ تمضينَ كنسمةٍ خفيفةِ الخُطى</span>
+        <span>فيبتسمُ الصحبُ ويحلو اللقاءُ</span>
+      </div>
+      <div class="verse" style="--i:6">
+        <span>وإن أثقلَ اليومُ كاهلَكِ بالمهامِّ والأعباءِ</span>
+        <span>فاعلمي أنَّ بعدَ الغيمِ صحواً وضياءُ</span>
+      </div>
+      <div class="verse" style="--i:7">
+        <span>وللمطرِ في ديسمبرَ همسٌ على الزجاجِ يُغنّي</span>
+        <span>ويُوقظُ في القلبِ ذكرى وصفاءُ</span>
+      </div>
+      <div class="verse" style="--i:8">
+        <span>وإن مرَّ الحنينُ بقلبِكِ كطيفٍ عابرٍ</span>
+        <span>فاسكبي له كأساً، فللحنينِ في الدفءِ شفاءُ</span>
+      </div>
+      <div class="verse" style="--i:9">
+        <span>وليكنْ غدُكِ كالفجرِ على الخليجِ يتبسّمُ</span>
+        <span>وتحملُكِ الأمنياتُ إلى حيثُ تشاءُ</span>
+      </div>
+      <div class="verse" style="--i:10">
+        <span>فاشربي شايَكِ على مهلٍ، وابتسمي للمساءِ</span>
+        <span>فالدنيا أجملُ حين تبتسمينَ يا علياءُ</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="breath">
+    <div>
+      <h2>دقيقة هدوء</h2>
+      <p class="muted">اضغطي على الزر، وتنفسي مع الدائرة. شهيق حين تكبر، وزفير حين تصغر.</p>
+    </div>
+    <div class="ring" id="ring" aria-live="polite"><span id="ringText">جاهزة؟</span></div>
+    <button id="go" type="button">ابدئي دقيقة الشاي</button>
+  </section>
+
+  <section>
+    <h2>موسيقى للجلسة</h2>
+    <ol class="songs">
+      <li><a href="https://www.youtube.com/results?search_query=%D8%A8%D8%B4%D8%B1%D8%A9+%D8%AE%D9%8A%D8%B1+%D8%AD%D8%B3%D9%8A%D9%86+%D8%A7%D9%84%D8%AC%D8%B3%D9%85%D9%8A" target="_blank" rel="noopener">افتحي المفاجأة</a></li>
+      <li><a href="https://www.youtube.com/results?search_query=%D9%86%D8%B3%D9%85+%D8%B9%D9%84%D9%8A%D9%86%D8%A7+%D8%A7%D9%84%D9%87%D9%88%D8%A7+%D9%81%D9%8A%D8%B1%D9%88%D8%B2" target="_blank" rel="noopener">افتحي المفاجأة</a></li>
+      <li><a href="https://www.youtube.com/results?search_query=%D8%B3%D8%A3%D9%84%D9%88%D9%86%D9%8A+%D8%A7%D9%84%D9%86%D8%A7%D8%B3+%D9%81%D9%8A%D8%B1%D9%88%D8%B2" target="_blank" rel="noopener">افتحي المفاجأة</a></li>
+      <li><a href="https://www.youtube.com/results?search_query=The+Swan+Saint-Saens+cello+and+piano" target="_blank" rel="noopener">افتحي المفاجأة</a></li>
+      <li><a href="https://www.youtube.com/results?search_query=Hallelujah+cello+and+piano" target="_blank" rel="noopener">افتحي المفاجأة</a></li>
+      <li><a href="https://www.youtube.com/results?search_query=Nuvole+Bianche+Einaudi+piano" target="_blank" rel="noopener">افتحي المفاجأة</a></li>
+      <li><a href="https://www.youtube.com/results?search_query=River+Flows+in+You+Yiruma+piano" target="_blank" rel="noopener">افتحي المفاجأة</a></li>
+    </ol>
+  </section>
+
+  <section class="fortune">
+    <h2>فنجان الحظ</h2>
+    <p class="muted">اضغطي على الزر لتقرئي كلمة حلوة لهذا المساء. كرّري الضغط أكثر من مرة، وفي كل مرة تطلع لكِ كلمة جديدة، بدون تكرار حتى تخلص كلها.</p>
+    <p class="wish" id="wish" aria-live="polite">جاهزة لكلمة حلوة؟</p>
+    <button id="fortuneBtn" type="button">افتحي الفنجان</button>
+  </section>
+
+  <footer>اشربي شايك ببطء، فالوقت لا يهرب منكِ.</footer>
+</main>
+
+<button class="music" id="musicBtn" type="button" aria-pressed="false" dir="rtl" lang="ar">
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span id="musicLabel">شغّلي موسيقى هادئة</span>
+</button>
+
+<script>
+(function () {
+  var ring = document.getElementById('ring');
+  var text = document.getElementById('ringText');
+  var btn = document.getElementById('go');
+  var timer = null, ticks = 0;
+  function stop() {
+    clearInterval(timer); timer = null;
+    ring.classList.remove('in');
+    text.textContent = 'بالعافية';
+    btn.textContent = 'مرة أخرى';
+  }
+  function step() {
+    var inhale = ticks % 2 === 0;
+    ring.classList.toggle('in', inhale);
+    text.textContent = inhale ? 'شهيق' : 'زفير';
+    ticks++;
+    if (ticks > 14) stop();
+  }
+  btn.addEventListener('click', function () {
+    if (timer) { stop(); return; }
+    ticks = 0; btn.textContent = 'إيقاف';
+    step(); timer = setInterval(step, 4000);
+  });
+})();
+
+(function () {
+  var wishes = ['اليوم يومش، وكل شي بيصير أحلى', 'فنجان شاي، ونفَس عميق، وابتسامة', 'الله يعطيش العافية على تعبش', 'الله يسعدش ويبارك لش في وقتش', 'خذي لش استراحة، الدنيا ما بتطير', 'وجودش يفرّق في المكان', 'كل ما تضحكين، العيادة تصير أخفّ', 'ضحكتش تغيّر الجو كله', 'الله يديم عليش الفرح', 'اليوم لش، فاستانسي فيه', 'ما في هم يدوم، والشاي يطيّب الخاطر', 'إنتي أحسن مما تظنين', 'الله يكتب لش كل خير', 'خذي نفَس طويل، وسمّي بالله وكملي', 'الدنيا بخير ما دامش فيها', 'لا تشيلين هم، الله كريم', 'تعبش مو ضايع، والله يشوفه', 'ابتسمي، الفنجان يقول لش إن الأحلى جاي', 'طيّب الله خاطرش اليوم وكل يوم', 'الله يرزقش راحة البال وصفا الخاطر'];
+  var deck = [], last = -1, wish = document.getElementById('wish');
+  function refill() {
+    deck = wishes.map(function (_, i) { return i; });
+    for (var k = deck.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = deck[k]; deck[k] = deck[j]; deck[j] = t; }
+    if (deck[deck.length - 1] === last) deck.unshift(deck.pop());
+  }
+  document.getElementById('fortuneBtn').addEventListener('click', function () {
+    if (!deck.length) refill();
+    last = deck.pop(); wish.textContent = wishes[last];
+    wish.classList.remove('pop'); void wish.offsetWidth; wish.classList.add('pop');
+  });
+  document.querySelectorAll('.verse').forEach(function (v) {
+    v.addEventListener('click', function () { v.classList.toggle('glow'); });
+  });
+  document.querySelector('.cup').addEventListener('click', function () {
+    document.querySelectorAll('.steam path').forEach(function (p) { p.style.strokeWidth = '5'; setTimeout(function () { p.style.strokeWidth = ''; }, 1200); });
+  });
+})();
+
+(function () {
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var btn = document.getElementById('musicBtn'), label = document.getElementById('musicLabel');
+  if (!AC) { btn.hidden = true; return; }
+  var ctx, master, bus, on = false, tickTimer = null, nextChord = 0, nextNote = 0, chordI = 0, idx = 4;
+  // Nahawand-flavoured D minor: slow chords with soft plucked notes on top.
+  var chords = [[50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 64], [43, 50, 55, 58]];
+  var scale = [62, 64, 65, 67, 69, 70, 72, 74, 76, 77, 79];
+  function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  function build() {
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    bus = ctx.createGain();
+    var dry = ctx.createGain(); dry.gain.value = 0.65;
+    var wet = ctx.createGain(); wet.gain.value = 0.6;
+    var conv = ctx.createConvolver();
+    var len = Math.floor(ctx.sampleRate * 3.8), buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var c = 0; c < 2; c++) {
+      var d = buf.getChannelData(c);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+    }
+    conv.buffer = buf;
+    bus.connect(dry); dry.connect(master);
+    bus.connect(conv); conv.connect(wet); wet.connect(master);
+  }
+
+  function pad(notes, t, dur) {
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(bus);
+    notes.forEach(function (m) {
+      [-6, 6].forEach(function (det) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.value = hz(m); o.detune.value = det;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(0.03, t + 3);
+        g.gain.setValueAtTime(0.03, t + dur);
+        g.gain.linearRampToValueAtTime(0, t + dur + 3);
+        o.connect(g); g.connect(lp);
+        o.start(t); o.stop(t + dur + 3.2);
+      });
+    });
+  }
+
+  function pluck(m, t) {
+    var g = ctx.createGain(), o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain();
+    o1.type = 'sine'; o1.frequency.value = hz(m);
+    o2.type = 'triangle'; o2.frequency.value = hz(m) * 2; g2.gain.value = 0.18;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.09, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 3.6);
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    var out = g;
+    if (ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = Math.random() * 1.2 - 0.6; g.connect(p); out = p; }
+    out.connect(bus);
+    o1.start(t); o2.start(t); o1.stop(t + 3.7); o2.stop(t + 3.7);
+  }
+
+  function tick() {
+    if (!on) return;
+    var now = ctx.currentTime;
+    while (nextChord < now + 1) { pad(chords[chordI % chords.length], Math.max(nextChord, now), 8); chordI++; nextChord += 8; }
+    while (nextNote < now + 1) {
+      if (Math.random() < 0.72) {
+        idx = Math.max(0, Math.min(scale.length - 1, idx + [-2, -1, -1, 1, 1, 2][Math.floor(Math.random() * 6)]));
+        pluck(scale[idx], Math.max(nextNote, now));
+      }
+      nextNote += 1.8 + Math.random() * 2.4;
+    }
+  }
+
+  function setUi(p) {
+    btn.classList.toggle('playing', p);
+    btn.setAttribute('aria-pressed', p ? 'true' : 'false');
+    label.textContent = p ? 'إيقاف الموسيقى' : 'شغّلي موسيقى هادئة';
+  }
+
+  function start() {
+    try {
+      if (!ctx) build();
+      ctx.resume();
+      on = true;
+      var now = ctx.currentTime;
+      nextChord = now + 0.1; nextNote = now + 1.5; chordI = 0;
+      master.gain.cancelScheduledValues(now);
+      master.gain.setTargetAtTime(0.75, now, 1.5);
+      clearInterval(tickTimer); tickTimer = setInterval(tick, 400); tick();
+      setUi(true);
+    } catch (e) { on = false; setUi(false); }
+  }
+
+  function stop() {
+    on = false; clearInterval(tickTimer);
+    var now = ctx.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setTargetAtTime(0, now, 0.6);
+    setTimeout(function () { if (!on) ctx.suspend(); }, 3000);
+    setUi(false);
+  }
+
+  btn.addEventListener('click', function () { if (on) stop(); else start(); });
+  document.addEventListener('visibilitychange', function () {
+    if (!ctx || !on) return;
+    if (document.hidden) ctx.suspend(); else ctx.resume();
+  });
+})();
+</script>
+</body>
+</html>
