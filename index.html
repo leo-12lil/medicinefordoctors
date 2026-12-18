@@ -102,7 +102,17 @@ main { position: relative; z-index: 1; }
 @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 16px; } }
 main { padding-bottom: 6rem; }
 
+.welcome { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; text-align: center; padding: 2rem max(16px, env(safe-area-inset-right, 0px)) 2rem max(16px, env(safe-area-inset-left, 0px)); transition: opacity .9s ease; }
+.welcome.leaving { opacity: 0; pointer-events: none; }
+.welcome svg { width: 9rem; max-width: 55%; height: auto; }
+.welcome h1 { font-size: 2.2rem; }
+.welcome button { font-size: 1.15rem; padding: .7rem 2.2rem; background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.welcome button:hover { background: var(--accent); filter: brightness(1.08); }
+.gated { overflow: hidden; }
+.gated .poem .verse, .gated .drift i { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
+  .welcome { transition: none; }
   .music.playing .bars i { animation: none; height: 10px; }
   .poem .verse, .cup, .drift i, .wish.pop { animation: none; }
   .drift { display: none; }
@@ -112,6 +122,18 @@ main { padding-bottom: 6rem; }
 </style>
 </head>
 <body>
+<div class="welcome" id="welcome" dir="rtl" lang="ar">
+  <svg viewBox="0 0 160 140" aria-hidden="true">
+    <path d="M32 54 H128 V82 C128 104 112 118 80 118 C48 118 32 104 32 82 Z" fill="var(--accent)"/>
+    <path d="M128 62 H138 C150 62 150 90 134 90 H126" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M24 124 H136" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="80" cy="54" rx="48" ry="5" fill="var(--accent-soft)"/>
+  </svg>
+  <h1>علياء، عندنا لكِ هدية</h1>
+  <p class="muted">خذي كوب شاي، وارفعي صوت الجوال شوي.</p>
+  <button id="openGift" type="button">افتحي الهدية</button>
+</div>
+
 <div class="drift" aria-hidden="true"><i style="left:8%;animation-duration:16s;animation-delay:0s"></i><i style="left:22%;animation-duration:20s;animation-delay:4s"></i><i style="left:38%;animation-duration:14s;animation-delay:8s"></i><i style="left:55%;animation-duration:18s;animation-delay:2s"></i><i style="left:70%;animation-duration:22s;animation-delay:6s"></i><i style="left:85%;animation-duration:15s;animation-delay:10s"></i><i style="left:94%;animation-duration:19s;animation-delay:1s"></i></div>
 
 <main dir="rtl" lang="ar">
@@ -368,6 +390,18 @@ main { padding-bottom: 6rem; }
   document.addEventListener('visibilitychange', function () {
     if (!ctx || !on) return;
     if (document.hidden) ctx.suspend(); else ctx.resume();
+  });
+})();
+
+(function () {
+  var w = document.getElementById('welcome'), b = document.getElementById('openGift');
+  document.body.classList.add('gated');
+  b.addEventListener('click', function () {
+    var m = document.getElementById('musicBtn');
+    if (m && m.getAttribute('aria-pressed') !== 'true') m.click();
+    document.body.classList.remove('gated');
+    w.classList.add('leaving');
+    setTimeout(function () { w.hidden = true; }, 1000);
   });
 })();
 </script>
